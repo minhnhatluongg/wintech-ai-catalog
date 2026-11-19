@@ -1,0 +1,62 @@
+# BGE-M3 embedding server (Hugging Face Text Embeddings Inference) — endpoint chuẩn OpenAI: POST /v1/embeddings
+#
+# Máy chủ Linux (CPU):   docker compose -f deploy/embedding/docker-compose.yml up -d bge-m3-cpu
+# Máy chủ có GPU:        docker compose -f deploy/embedding/docker-compose.yml --profile gpu up -d bge-m3-gpu
+#   - GPU Ampere trở lên (A10, A100, L4, RTX 30xx/40xx): image "1.8"; Turing (T4, T400, RTX 20xx): "turing-1.8".
+# Máy dev Windows (Docker Desktop): thư mục mount từ ổ Windows làm trình tải model của TEI treo ở bước đổi tên file
+#   → tải model trước bằng download-model.ps1 rồi chạy:
+#                        docker compose -f deploy/embedding/docker-compose.yml --profile local up -d bge-m3-local
+#
+# Phía API: Ai:EmbeddingModel = "bge-m3", Ai:EmbeddingBaseUrl = "http://<host>:8090/v1".
+services:
+  bge-m3-cpu:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8
+    container_name: bge-m3-cpu
+    command: >
+      --model-id BAAI/bge-m3
+      --max-client-batch-size 64
+      --max-batch-tokens 8192
+      --auto-truncate
+    ports:
+      - "8090:80"
+    volumes:
+      - ./hf-data:/data          # cache model (~2,3 GB) — đặt ở ổ còn trống
+    restart: unless-stopped
+
+  bge-m3-local:
+    profiles: ["local"]
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8
+    container_name: bge-m3-local
+    command: >
+      --model-id /models/bge-m3
+      --max-client-batch-size 64
+      --max-batch-tokens 8192
+      --auto-truncate
+    ports:
+      - "8090:80"
+    volumes:
+      - ./models:/models:ro      # tải sẵn bằng download-model.ps1
+    restart: unless-stopped
+
+  bge-m3-gpu:
+    profiles: ["gpu"]
+    image: ghcr.io/huggingface/text-embeddings-inference:1.8
+    container_name: bge-m3-gpu
+    command: >
+      --model-id BAAI/bge-m3
+      --dtype float16
+      --max-client-batch-size 128
+      --max-batch-tokens 32768
+      --auto-truncate
+    ports:
+      - "8090:80"
+    volumes:
+      - ./hf-data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

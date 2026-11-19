@@ -1,0 +1,29 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_partner_classifications",
+    "description": "Nộp phân loại cho TẤT CẢ đối tác trong bảng, mỗi key đúng 1 lần.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "partners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": { "type": "string" },
+              "segment": {
+                "type": "string",
+                "enum": ["doanh_nghiep", "chi_nhanh_dn", "ho_kinh_doanh", "co_quan_nha_nuoc", "don_vi_su_nghiep", "to_chuc_khac", "ca_nhan", "khong_ro"]
+              },
+              "industry": { "type": "string", "description": "Ngành ≤ 6 từ, chỉ khi rõ; không rõ để rỗng" },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "required": ["key", "segment", "confidence"]
+          }
+        }
+      },
+      "required": ["partners"]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_category_skeleton",
+    "description": "Nộp khung danh mục 2 cấp cho doanh nghiệp. Gọi đúng 1 lần.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "business_summary": {
+          "type": "string",
+          "description": "1-2 câu: doanh nghiệp bán gì, mua gì (dựa trên dữ liệu)."
+        },
+        "main_item_type": {
+          "type": "string",
+          "enum": ["hang_hoa", "thanh_pham", "nguyen_vat_lieu", "cong_cu_dung_cu", "tai_san_co_dinh", "dich_vu", "chi_phi", "khac"],
+          "description": "Loại VTHH chủ đạo của hàng bán ra."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Danh sách nhóm dạng phẳng. Cấp 1: id C01..., parent_id rỗng. Cấp 2: id C01.01..., parent_id = id cấp 1.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "description": "C01 (cấp 1) hoặc C01.01 (cấp 2)" },
+              "name": { "type": "string", "description": "Tên nhóm, ≤ 40 ký tự" },
+              "parent_id": { "type": "string", "description": "Id cấp 1 của nhóm cha; rỗng nếu là cấp 1" },
+              "description": { "type": "string", "description": "Phạm vi nhóm, ≤ 20 từ" },
+              "item_type_hint": {
+                "type": "string",
+                "enum": ["hang_hoa", "thanh_pham", "nguyen_vat_lieu", "cong_cu_dung_cu", "tai_san_co_dinh", "dich_vu", "chi_phi", "khac"]
+              }
+            },
+            "required": ["id", "name", "parent_id"]
+          }
+        }
+      },
+      "required": ["business_summary", "main_item_type", "categories"]
+    }
+  }
+}

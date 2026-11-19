@@ -1,0 +1,6 @@
+{
+  "name": "master-data-report",
+  "private": true,
+  "description": "Xuất báo cáo tiến độ Master Data ra Word: npm install && node make_report.js ../Bao_cao_Master_Data_<ngày>.docx",
+  "dependencies": { "docx": "9.5.1" }
+}

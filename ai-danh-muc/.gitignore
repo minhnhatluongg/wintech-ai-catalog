@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+App_Data/
+appsettings.*.local.json
+# Không bao giờ commit file tài khoản / key
+accounts*.txt
+key.txt
+**/key.txt
+*_key.txt
+*_secret.txt
+AI_agent/*.txt
+deploy/embedding/hf-data/
+deploy/embedding/models/

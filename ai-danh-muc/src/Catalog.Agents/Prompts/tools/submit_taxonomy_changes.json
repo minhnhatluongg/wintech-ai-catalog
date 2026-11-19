@@ -1,0 +1,28 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_taxonomy_changes",
+    "description": "Nộp danh sách chỉnh sửa cây danh mục (có thể rỗng nếu cây đã hợp lý).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": { "type": "string", "enum": ["rename", "merge", "move"] },
+              "category_id": { "type": "string", "description": "Nhóm bị tác động" },
+              "new_name": { "type": "string", "description": "Dùng với rename" },
+              "target_id": { "type": "string", "description": "Dùng với merge: nhóm nhận" },
+              "new_parent_id": { "type": "string", "description": "Dùng với move: id cấp 1 mới; rỗng = lên cấp 1" },
+              "reason": { "type": "string" }
+            },
+            "required": ["op", "category_id", "reason"]
+          }
+        }
+      },
+      "required": ["changes"]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# ===== KHÔNG BAO GIỜ commit: tài khoản, key, chuỗi kết nối =====
+accounts*.txt
+**/AI_agent/
+**/key.txt
+*_key.txt
+*_secret.txt
+pg_*.txt
+*.pfx
+*.pem
+*.p12
+.env
+.env.*
+appsettings.*.local.json
+
+# ===== Dữ liệu chạy thật (hóa đơn, cache HĐĐV) — chứa dữ liệu khách hàng =====
+**/App_Data/
+
+# ===== Model embedding (2+ GB, vượt giới hạn GitHub) =====
+**/deploy/embedding/models/
+**/deploy/embedding/hf-data/
+
+# ===== Build / IDE =====
+**/bin/
+**/obj/
+**/.vs/
+*.user
+**/node_modules/
+**/TestResults/
+# File khóa tạm của Word / Office khi đang mở tài liệu
+~$*
+*.tmp
+
+# File rỗng lạc chỗ ở gốc ai-danh-muc (không thuộc project nào)
+/ai-danh-muc/MainForm.cs
+/ai-danh-muc/Shell.cs

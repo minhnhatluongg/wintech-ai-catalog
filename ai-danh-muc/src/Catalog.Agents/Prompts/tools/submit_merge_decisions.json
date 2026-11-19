@@ -1,0 +1,25 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_merge_decisions",
+    "description": "Nộp quyết định gộp các mặt hàng là CÙNG một sản phẩm. Không gộp thì nộp merges rỗng.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "merges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keep_id": { "type": "string", "description": "Id giữ lại" },
+              "merge_ids": { "type": "array", "items": { "type": "string" }, "description": "Các id gộp vào keep_id (cùng cụm)" },
+              "reason": { "type": "string" }
+            },
+            "required": ["keep_id", "merge_ids", "reason"]
+          }
+        }
+      },
+      "required": ["merges"]
+    }
+  }
+}

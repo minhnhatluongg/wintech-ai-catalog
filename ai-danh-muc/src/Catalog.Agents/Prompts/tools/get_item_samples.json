@@ -1,0 +1,19 @@
+{
+  "type": "function",
+  "function": {
+    "name": "get_item_samples",
+    "description": "Xem thêm dữ liệu gốc của mặt hàng (tất cả biến thể tên, mã hàng, giá, số đối tác, khoảng ngày) khi tên quá ngắn hoặc mơ hồ. Tối đa 20 id mỗi lần. Chỉ gọi khi thật sự cần.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 20,
+          "description": "Id mặt hàng trong bảng (i001, i002...)"
+        }
+      },
+      "required": ["ids"]
+    }
+  }
+}

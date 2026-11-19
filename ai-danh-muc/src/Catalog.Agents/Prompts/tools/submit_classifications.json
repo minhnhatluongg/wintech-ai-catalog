@@ -1,0 +1,59 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_classifications",
+    "description": "Nộp kết quả chuẩn hóa + phân loại cho TẤT CẢ mặt hàng trong bảng, mỗi id đúng 1 lần.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "is_product": { "type": "boolean", "description": "false nếu không phải hàng hóa/dịch vụ thật (đặt cọc, thu hộ, ghi chú...)" },
+              "canonical_name": { "type": "string", "description": "Tên chuẩn: bỏ nhiễu, giữ thuộc tính phân biệt" },
+              "category_id": { "type": "string", "description": "Id nhóm trong khung, hoặc id N1.. trong new_categories" },
+              "item_type": {
+                "type": "string",
+                "enum": ["hang_hoa", "thanh_pham", "nguyen_vat_lieu", "cong_cu_dung_cu", "tai_san_co_dinh", "dich_vu", "chi_phi", "khac"]
+              },
+              "attributes": {
+                "type": "object",
+                "description": "Chỉ điền thuộc tính có trong tên",
+                "properties": {
+                  "brand": { "type": "string" },
+                  "spec": { "type": "string" },
+                  "size": { "type": "string" },
+                  "duration": { "type": "string" },
+                  "package": { "type": "string" },
+                  "audience": { "type": "string", "description": "Đối tượng gói khi tên ghi rõ: Cá nhân / Tổ chức / Hộ kinh doanh" },
+                  "quota": { "type": "string", "description": "Hạn mức khi tên ghi rõ: Không giới hạn / 20.000 lượt ký / 300 hóa đơn" }
+                }
+              },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+              "note": { "type": "string", "description": "Ngắn, chỉ khi cần giải thích" }
+            },
+            "required": ["id", "is_product", "canonical_name", "category_id", "item_type", "confidence"]
+          }
+        },
+        "new_categories": {
+          "type": "array",
+          "description": "Nhóm mới đề xuất khi không nhóm có sẵn nào phù hợp (hạn chế dùng)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "description": "N1, N2..." },
+              "name": { "type": "string" },
+              "parent_id": { "type": "string", "description": "Id cấp 1 có sẵn; rỗng = nhóm cấp 1 mới" },
+              "reason": { "type": "string" }
+            },
+            "required": ["id", "name", "parent_id"]
+          }
+        }
+      },
+      "required": ["items"]
+    }
+  }
+}

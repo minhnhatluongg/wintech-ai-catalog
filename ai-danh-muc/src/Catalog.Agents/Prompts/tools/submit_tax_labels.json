@@ -1,0 +1,30 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_tax_labels",
+    "description": "Nộp nhãn cho TẤT CẢ key trong bảng, mỗi key đúng 1 lần.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": { "type": "string" },
+              "value": {
+                "type": "string",
+                "enum": ["sxkd_chiu_thue", "sxkd_khong_chiu_thue", "dung_chung", "du_an_dau_tu", "phuc_loi", "khong_lien_quan",
+                         "phan_phoi_hang_hoa", "dich_vu", "san_xuat_van_tai", "khac"]
+              },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+              "reason": { "type": "string", "description": "Căn cứ ngắn ≤ 15 từ" }
+            },
+            "required": ["key", "value", "confidence", "reason"]
+          }
+        }
+      },
+      "required": ["labels"]
+    }
+  }
+}
